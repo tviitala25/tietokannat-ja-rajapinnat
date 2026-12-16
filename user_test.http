@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:3000
+@username = jonne123
+
+# ==========================================
+# USER
+# ==========================================
+
+### 1. POST: Add user (hashes password)
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "username": "jonne123",
+  "fname": "Jonne",
+  "password": "salainenSalasana123"
+}
+
+### 2. GET: All users (shows encrypted password hash)
+GET {{baseUrl}}/user
+Accept: application/json
+
+### 3. PUT: Update user (re-hashes new password)
+PUT {{baseUrl}}/user/{{username}}
+Content-Type: application/json
+
+{
+  "fname": "Jonne Viljami",
+  "password": "uusiSalasana123"
+}
+
+### 4. GET: One user
+GET {{baseUrl}}/user/{{username}}
+Accept: application/json
+
+### 5. DELETE: Remove user
+DELETE {{baseUrl}}/user/{{username}}
+
+### 6. GET: All users (verify delete)
+GET {{baseUrl}}/user
+Accept: application/json
