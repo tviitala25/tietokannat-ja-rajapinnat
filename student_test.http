@@ -1,0 +1,127 @@
+@baseUrl = http://localhost:3000
+@opiskelijaId = 1
+@opintojaksoId = 1
+@arviointiId = 1
+
+# ==========================================
+# OPISKELIJA
+# ==========================================
+
+### 1. POST: Add student
+POST {{baseUrl}}/opiskelija
+Content-Type: application/json
+
+{
+  "Etunimi": "Matti",
+  "Sukunimi": "Meikäläinen",
+  "Osoite": "Yliopistokatu 5",
+  "Luokkatunnus": "TVT24SPL"
+}
+
+### 2. GET: All students
+GET {{baseUrl}}/opiskelija
+Accept: application/json
+
+### 3. PUT: Update student
+PUT {{baseUrl}}/opiskelija/{{opiskelijaId}}
+Content-Type: application/json
+
+{
+  "Etunimi": "Matti",
+  "Sukunimi": "Meikäläinen",
+  "Osoite": "Hallituskatu 10",
+  "Luokkatunnus": "TVT24SPL"
+}
+
+### 4. GET: One student
+GET {{baseUrl}}/opiskelija/{{opiskelijaId}}
+Accept: application/json
+
+### 5. DELETE: Remove student
+DELETE {{baseUrl}}/opiskelija/{{opiskelijaId}}
+
+### 6. GET: All students (verify delete)
+GET {{baseUrl}}/opiskelija
+Accept: application/json
+
+
+# ==========================================
+# OPINTOJAKSO
+# ==========================================
+
+### 1. POST: Add course
+POST {{baseUrl}}/opintojakso
+Content-Type: application/json
+
+{
+  "Koodi": "TIC101",
+  "Laajuus": 5,
+  "Nimi": "Tietokannat ja rajapinnat"
+}
+
+### 2. GET: All courses
+GET {{baseUrl}}/opintojakso
+Accept: application/json
+
+### 3. PUT: Update course
+PUT {{baseUrl}}/opintojakso/{{opintojaksoId}}
+Content-Type: application/json
+
+{
+  "Koodi": "TIC101",
+  "Laajuus": 6,
+  "Nimi": "Tietokannat ja rajapinnat"
+}
+
+### 4. GET: One course
+GET {{baseUrl}}/opintojakso/{{opintojaksoId}}
+Accept: application/json
+
+### 5. DELETE: Remove course
+DELETE {{baseUrl}}/opintojakso/{{opintojaksoId}}
+
+### 6. GET: All courses (verify delete)
+GET {{baseUrl}}/opintojakso
+Accept: application/json
+
+
+# ==========================================
+# ARVIOINTI
+# ==========================================
+
+### 1. POST: Add grade (requires existing idOpiskelija and idOpintojakso)
+POST {{baseUrl}}/arviointi
+Content-Type: application/json
+
+{
+  "Paivamaara": "2026-12-16",
+  "Arvosana": 4,
+  "idOpiskelija": 1,
+  "idOpintojakso": 1
+}
+
+### 2. GET: All grades
+GET {{baseUrl}}/arviointi
+Accept: application/json
+
+### 3. PUT: Update grade
+PUT {{baseUrl}}/arviointi/{{arviointiId}}
+Content-Type: application/json
+
+{
+  "Paivamaara": "2026-12-16",
+  "Arvosana": 5,
+  "idOpiskelija": 1,
+  "idOpintojakso": 1
+}
+
+### 4. GET: One grade
+GET {{baseUrl}}/arviointi/{{arviointiId}}
+Accept: application/json
+
+### 5. DELETE: Remove grade
+DELETE {{baseUrl}}/arviointi/{{arviointiId}}
+
+### 6. GET: All grades (verify delete)
+GET {{baseUrl}}/arviointi
+Accept: application/json
