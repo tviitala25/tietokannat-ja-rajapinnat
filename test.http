@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:3000
+@bookId = 1
+@borrowerId = 1
+
+# ==========================================
+# BOOK ENDPOINTS
+# ==========================================
+
+### 1. POST: Add a new book
+POST {{baseUrl}}/book
+Content-Type: application/json
+
+{
+  "name": "Neurovelho",
+  "author": "William Gibson",
+  "isbn": "951-0-19306-2"
+}
+
+### 2. GET: Verify the book was added (check its id_book and update @bookId above if needed)
+GET {{baseUrl}}/book
+Accept: application/json
+
+### 3. PUT: Update the book by ID
+PUT {{baseUrl}}/book/{{bookId}}
+Content-Type: application/json
+
+{
+  "name": "Neurovelho (uudistettu painos)",
+  "author": "William Gibson",
+  "isbn": "951-0-19306-2"
+}
+
+### 4. GET: Verify the book was updated
+GET {{baseUrl}}/book/{{bookId}}
+Accept: application/json
+
+### 5. DELETE: Remove the book by ID
+DELETE {{baseUrl}}/book/{{bookId}}
+
+### 6. GET: Verify the book was deleted
+GET {{baseUrl}}/book
+Accept: application/json
+
+
+# ==========================================
+# BORROWER ENDPOINTS
+# ==========================================
+
+### 1. POST: Add a new borrower
+POST {{baseUrl}}/borrower
+Content-Type: application/json
+
+{
+  "streetaddress": "Hallituskatu 1",
+  "fname": "Aino",
+  "lname": "Virtanen"
+}
+
+### 2. GET: Verify the borrower was added (check its id_borrower and update @borrowerId above if needed)
+GET {{baseUrl}}/borrower
+Accept: application/json
+
+### 3. PUT: Update the borrower by ID
+PUT {{baseUrl}}/borrower/{{borrowerId}}
+Content-Type: application/json
+
+{
+  "streetaddress": "Isokatu 15",
+  "fname": "Aino",
+  "lname": "Virtanen"
+}
+
+### 4. GET: Verify the borrower was updated
+GET {{baseUrl}}/borrower/{{borrowerId}}
+Accept: application/json
+
+### 5. DELETE: Remove the borrower by ID
+DELETE {{baseUrl}}/borrower/{{borrowerId}}
+
+### 6. GET: Verify the borrower was deleted
+GET {{baseUrl}}/borrower
+Accept: application/json
